@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { NumberTicker } from './ui/number-ticker';
+import { DotPattern } from './ui/dot-pattern';
 
 export default function Hero() {
   return (
@@ -10,6 +11,12 @@ export default function Hero() {
           backgroundImage:
             'radial-gradient(circle at 20% 20%, #14b8a6 0%, transparent 35%), radial-gradient(circle at 80% 0%, #c9a35b 0%, transparent 30%)',
         }}
+      />
+      <DotPattern
+        glow
+        width={22}
+        height={22}
+        className="text-primary-400/40 [mask-image:radial-gradient(600px_circle_at_center,white,transparent)]"
       />
       <div className="relative mx-auto max-w-7xl px-6 py-16 sm:py-20">
         <motion.div
