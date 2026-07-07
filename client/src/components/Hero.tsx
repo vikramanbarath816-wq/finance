@@ -1,22 +1,17 @@
 import { motion } from 'framer-motion';
 import { NumberTicker } from './ui/number-ticker';
-import { DotPattern } from './ui/dot-pattern';
+import { FlickeringGrid } from './ui/flickering-grid';
 
 export default function Hero() {
   return (
-    <div className="relative overflow-hidden bg-hero-gradient">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-20"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 20% 20%, #14b8a6 0%, transparent 35%), radial-gradient(circle at 80% 0%, #c9a35b 0%, transparent 30%)',
-        }}
-      />
-      <DotPattern
-        glow
-        width={22}
-        height={22}
-        className="text-primary-400/40 [mask-image:radial-gradient(600px_circle_at_center,white,transparent)]"
+    <div className="relative overflow-hidden bg-slate-950">
+      <FlickeringGrid
+        className="absolute inset-0 [mask-image:radial-gradient(ellipse_60%_100%_at_50%_0%,#000_60%,transparent_100%)]"
+        squareSize={4}
+        gridGap={6}
+        color="#64748b"
+        maxOpacity={0.35}
+        flickerChance={0.15}
       />
       <div className="relative mx-auto max-w-7xl px-6 py-16 sm:py-20">
         <motion.div

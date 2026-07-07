@@ -23,9 +23,6 @@ export default {
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
       },
-      backgroundImage: {
-        "hero-gradient": "linear-gradient(135deg, #0f172a 0%, #134e4a 60%, #0d9488 100%)",
-      },
     },
   },
   plugins: [require("tailwindcss-animate")],
