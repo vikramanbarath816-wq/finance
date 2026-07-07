@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Property {
+  id            Int      @id @default(autoincrement())
+  title         String
+  location      String
+  type          String
+  bedrooms      Int
+  bathrooms     Int
+  sizeSqft      Float
+  price         Float
+  monthlyRent   Float
+  lat           Float
+  lng           Float
+  compsPsqft    String   // JSON array
+  analyses      Analysis[]
+}
+
+model Analysis {
+  id              String   @id @default(uuid())
+  propertyId      Int
+  property        Property @relation(fields: [propertyId], references: [id])
+  downPaymentPct  Float
+  mortgageRate    Float
+  loanYears       Int
+  appreciationRate Float
+  expenseRatio    Float
+  metrics         String
+  memo            String
+  createdAt       DateTime @default(now())
+}
