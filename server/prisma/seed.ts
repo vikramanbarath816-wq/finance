@@ -27,7 +27,12 @@ const properties = [
   { title: "Emaar Beachfront", location: "Dubai Harbour", type: "Apartment", bedrooms: 3, bathrooms: 3, sizeSqft: 2000, price: 5200000, monthlyRent: 25000, lat: 25.086, lng: 55.131, compsPsqft: JSON.stringify([2600,2610,2580,2595,2605]) },
   { title: "Town Square Townhouse", location: "Town Square", type: "Townhouse", bedrooms: 3, bathrooms: 3, sizeSqft: 1900, price: 2200000, monthlyRent: 11000, lat: 25.022, lng: 55.247, compsPsqft: JSON.stringify([1157,1165,1145,1155,1140]) },
   { title: "The Springs Villa", location: "The Springs", type: "Villa", bedrooms: 2, bathrooms: 2, sizeSqft: 1800, price: 2600000, monthlyRent: 13000, lat: 25.068, lng: 55.198, compsPsqft: JSON.stringify([1444,1450,1435,1440,1430]) },
-  { title: "Burj Khalifa Residences", location: "Downtown Dubai", type: "Apartment", bedrooms: 1, bathrooms: 1, sizeSqft: 900, price: 2500000, monthlyRent: 12000, lat: 25.1976, lng: 55.2741, compsPsqft: JSON.stringify([2777,2790,2765,2780,2770]) }
+  { title: "Burj Khalifa Residences", location: "Downtown Dubai", type: "Apartment", bedrooms: 1, bathrooms: 1, sizeSqft: 900, price: 2500000, monthlyRent: 12000, lat: 25.1976, lng: 55.2741, compsPsqft: JSON.stringify([2777,2790,2765,2780,2770]) },
+  { title: "Al Furjan Villa", location: "Al Furjan", type: "Villa", bedrooms: 4, bathrooms: 4, sizeSqft: 2900, price: 3600000, monthlyRent: 17500, lat: 25.028, lng: 55.147, compsPsqft: JSON.stringify([1241,1250,1230,1245,1235]) },
+  { title: "Sobha Hartland Apartment", location: "Sobha Hartland", type: "Apartment", bedrooms: 2, bathrooms: 2, sizeSqft: 1150, price: 2050000, monthlyRent: 11800, lat: 25.181, lng: 55.257, compsPsqft: JSON.stringify([1783,1795,1770,1790,1780]) },
+  { title: "DIFC Executive Suite", location: "DIFC", type: "Apartment", bedrooms: 1, bathrooms: 2, sizeSqft: 1050, price: 2400000, monthlyRent: 13500, lat: 25.212, lng: 55.279, compsPsqft: JSON.stringify([2285,2300,2270,2295,2280]) },
+  { title: "Reem Community Townhouse", location: "Arabian Ranches 2", type: "Townhouse", bedrooms: 3, bathrooms: 4, sizeSqft: 2100, price: 2450000, monthlyRent: 12800, lat: 25.038, lng: 55.271, compsPsqft: JSON.stringify([1166,1175,1155,1170,1160]) },
+  { title: "Jumeirah Golf Estates Villa", location: "Jumeirah Golf Estates", type: "Villa", bedrooms: 5, bathrooms: 5, sizeSqft: 4800, price: 8200000, monthlyRent: 38000, lat: 25.043, lng: 55.213, compsPsqft: JSON.stringify([1708,1720,1695,1715,1705]) },
 ];
 
 async function main() {
@@ -36,7 +41,7 @@ async function main() {
   for (const p of properties) {
     await prisma.property.create({ data: p });
   }
-  console.log('Database seeded with 25 properties.');
+  console.log(`Database seeded with ${properties.length} properties.`);
 }
 
 main()

@@ -16,7 +16,7 @@ export default function Navbar() {
         </Link>
         <div className="hidden items-center gap-6 text-sm text-slate-300 sm:flex">
           <span className="rounded-full border border-gold-500/30 bg-gold-500/10 px-3 py-1 text-xs font-medium text-gold-400">
-            25 curated listings
+            30 curated listings
           </span>
         </div>
       </div>

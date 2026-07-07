@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { NumberTicker } from './ui/number-ticker';
 import { FlickeringGrid } from './ui/flickering-grid';
+import { Particles } from './ui/particles';
 
 export default function Hero() {
   return (
@@ -13,6 +14,17 @@ export default function Hero() {
         maxOpacity={0.35}
         flickerChance={0.15}
       />
+      <Particles
+        className="absolute inset-0"
+        quantity={140}
+        ease={70}
+        color="#c9a35b"
+        size={0.6}
+      />
+      <div
+        className="pointer-events-none absolute -top-32 left-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full opacity-30 blur-3xl"
+        style={{ background: 'radial-gradient(circle, #14b8a6 0%, transparent 70%)' }}
+      />
       <div className="relative mx-auto max-w-7xl px-6 py-16 sm:py-20">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -22,11 +34,11 @@ export default function Hero() {
           <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-primary-100">
             Live market comps &middot; AI investment memos
           </span>
-          <h1 className="mt-4 max-w-2xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-4 max-w-2xl bg-gradient-to-r from-white via-teal-200 to-gold-400 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl">
             Underwrite Dubai property in minutes, not days.
           </h1>
           <p className="mt-4 max-w-xl text-base text-slate-300">
-            Model mortgage cashflow, cap rate, and 10-year ROI on 25 curated Dubai listings,
+            Model mortgage cashflow, cap rate, and 10-year ROI on 30 curated Dubai listings,
             then generate a client-ready investment memo instantly.
           </p>
         </motion.div>
@@ -37,7 +49,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.15 }}
           className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4"
         >
-          <Stat label="Properties" value={25} suffix="" />
+          <Stat label="Properties" value={30} suffix="" />
           <Stat label="Avg. yield" value={6.4} suffix="%" decimals={1} />
           <Stat label="Locations" value={22} suffix="" />
           <Stat label="Avg. price/sqft" value={1750} suffix=" AED" />
